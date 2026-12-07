@@ -1154,3 +1154,89 @@ footer.footer .footer__copy {
     padding: 14px 16px;
   }
 }
+
+/* =========================================================
+   "CONTACT ME" BUTTONS: navbar + About Me
+   ========================================================= */
+.nav__menu a[href="#contact"],
+.about a[href="#contact"],
+a.nav__button,
+a.about__button,
+a.button {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 14px !important;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  background: var(--hero-text);
+  color: var(--hero-bg);
+  border: 2px solid var(--hero-text);
+  box-shadow: 4px 4px 0 var(--hero-accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease,
+              box-shadow 0.15s ease,
+              background 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+/* Mas maliit na padding para sa navbar */
+.nav__menu a[href="#contact"],
+a.nav__button {
+  padding: 10px 20px;
+}
+
+/* Orange na bilog na lumalaki pag pinindot */
+.nav__menu a[href="#contact"]::before,
+.about a[href="#contact"]::before,
+a.nav__button::before,
+a.about__button::before,
+a.button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  transform: translate(-50%, -50%);
+  transition: width 0.35s ease, height 0.35s ease;
+  z-index: -1;
+}
+
+.nav__menu a[href="#contact"]:hover,
+.about a[href="#contact"]:hover,
+a.nav__button:hover,
+a.about__button:hover,
+a.button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hero-accent);
+}
+
+.nav__menu a[href="#contact"]:active,
+.about a[href="#contact"]:active,
+a.nav__button:active,
+a.about__button:active,
+a.button:active {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: #ffffff;
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--hero-accent);
+}
+
+.nav__menu a[href="#contact"]:active::before,
+.about a[href="#contact"]:active::before,
+a.nav__button:active::before,
+a.about__button:active::before,
+a.button:active::before {
+  width: 300%;
+  height: 300%;
+}
