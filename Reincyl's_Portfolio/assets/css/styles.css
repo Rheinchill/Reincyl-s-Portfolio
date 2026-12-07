@@ -1242,15 +1242,16 @@ a.button:active::before {
 }
 
 /* =========================================================
-   LAHAT NG BUTTONS: pareho sa navbar "Contact Me"
+   LAHAT NG BUTTONS: orange pag naka-hover
    ========================================================= */
 :root {
   --btn-bg: #1a1a1a;
   --btn-fg: #ffffff;
-  --btn-press: #ff4500;
+  --btn-orange: #ff4500;
+  --btn-orange-dark: #c93a00;
 }
 
-/* Dark mode: puti ang background ng button */
+/* Dark mode: puti ang button */
 [data-theme="dark"],
 .dark,
 .dark-theme,
@@ -1262,13 +1263,7 @@ body.dark {
 
 .nav__menu a[href="#contact"],
 .about a[href="#contact"],
-.home .hero-cta a,
-a.nav__button,
-a.about__button {
-  position: relative !important;
-  z-index: 0;
-  isolation: isolate;
-  overflow: hidden;
+.home .hero-cta a {
   display: inline-block;
   padding: 14px 28px;
   border-radius: 14px !important;
@@ -1282,70 +1277,47 @@ a.about__button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.25s ease, color 0.25s ease,
-              border-color 0.25s ease, transform 0.15s ease;
+              border-color 0.25s ease, transform 0.15s ease,
+              box-shadow 0.15s ease;
 }
 
-/* Mas maliit na padding sa navbar */
-.nav__menu a[href="#contact"],
-a.nav__button {
+/* Tanggalin ang lumang bilog na effect */
+.home .hero-cta a::before,
+.about a[href="#contact"]::before,
+.nav__menu a[href="#contact"]::before {
+  display: none !important;
+}
+
+/* Maliit na padding sa navbar */
+.nav__menu a[href="#contact"] {
   padding: 10px 20px;
 }
 
-/* Orange na lumalaki mula sa gitna */
-.nav__menu a[href="#contact"]::before,
-.about a[href="#contact"]::before,
-.home .hero-cta a::before,
-a.nav__button::before,
-a.about__button::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: var(--btn-press);
-  transform: translate(-50%, -50%);
-  transition: width 0.35s ease, height 0.35s ease;
-  z-index: -1;
-}
-
-/* Hover: umaangat ng konti */
+/* HOVER: lilitaw agad ang orange */
 .nav__menu a[href="#contact"]:hover,
 .about a[href="#contact"]:hover,
-.home .hero-cta a:hover,
-a.nav__button:hover,
-a.about__button:hover {
+.home .hero-cta a:hover {
+  background: var(--btn-orange) !important;
+  border-color: var(--btn-bg) !important;
+  color: #ffffff !important;
   transform: translateY(-2px) !important;
-  box-shadow: none !important;
+  box-shadow: 0 4px 0 var(--btn-orange-dark) !important;
 }
 
-/* Pindot: lumilitaw ang orange */
+/* PINDOT: bumabaon ng konti */
 .nav__menu a[href="#contact"]:active,
 .about a[href="#contact"]:active,
-.home .hero-cta a:active,
-a.nav__button:active,
-a.about__button:active {
-  background: var(--btn-press) !important;
-  border-color: var(--btn-press) !important;
+.home .hero-cta a:active {
+  background: var(--btn-orange) !important;
   color: #ffffff !important;
-  transform: translateY(0) scale(0.97) !important;
+  transform: translateY(1px) scale(0.97) !important;
   box-shadow: none !important;
-}
-
-.nav__menu a[href="#contact"]:active::before,
-.about a[href="#contact"]:active::before,
-.home .hero-cta a:active::before,
-a.nav__button:active::before,
-a.about__button:active::before {
-  width: 300%;
-  height: 300%;
 }
 
 /* Keyboard focus */
 .nav__menu a[href="#contact"]:focus-visible,
 .about a[href="#contact"]:focus-visible,
 .home .hero-cta a:focus-visible {
-  outline: 3px solid var(--btn-press);
+  outline: 3px solid var(--btn-orange);
   outline-offset: 3px;
 }
