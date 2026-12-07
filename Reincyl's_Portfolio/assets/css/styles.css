@@ -1240,3 +1240,112 @@ a.button:active::before {
   width: 300%;
   height: 300%;
 }
+
+/* =========================================================
+   LAHAT NG BUTTONS: pareho sa navbar "Contact Me"
+   ========================================================= */
+:root {
+  --btn-bg: #1a1a1a;
+  --btn-fg: #ffffff;
+  --btn-press: #ff4500;
+}
+
+/* Dark mode: puti ang background ng button */
+[data-theme="dark"],
+.dark,
+.dark-theme,
+body.dark-theme,
+body.dark {
+  --btn-bg: #ffffff;
+  --btn-fg: #1a1a1a;
+}
+
+.nav__menu a[href="#contact"],
+.about a[href="#contact"],
+.home .hero-cta a,
+a.nav__button,
+a.about__button {
+  position: relative !important;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 14px !important;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  border: 2px solid var(--btn-bg) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, color 0.25s ease,
+              border-color 0.25s ease, transform 0.15s ease;
+}
+
+/* Mas maliit na padding sa navbar */
+.nav__menu a[href="#contact"],
+a.nav__button {
+  padding: 10px 20px;
+}
+
+/* Orange na lumalaki mula sa gitna */
+.nav__menu a[href="#contact"]::before,
+.about a[href="#contact"]::before,
+.home .hero-cta a::before,
+a.nav__button::before,
+a.about__button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--btn-press);
+  transform: translate(-50%, -50%);
+  transition: width 0.35s ease, height 0.35s ease;
+  z-index: -1;
+}
+
+/* Hover: umaangat ng konti */
+.nav__menu a[href="#contact"]:hover,
+.about a[href="#contact"]:hover,
+.home .hero-cta a:hover,
+a.nav__button:hover,
+a.about__button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: none !important;
+}
+
+/* Pindot: lumilitaw ang orange */
+.nav__menu a[href="#contact"]:active,
+.about a[href="#contact"]:active,
+.home .hero-cta a:active,
+a.nav__button:active,
+a.about__button:active {
+  background: var(--btn-press) !important;
+  border-color: var(--btn-press) !important;
+  color: #ffffff !important;
+  transform: translateY(0) scale(0.97) !important;
+  box-shadow: none !important;
+}
+
+.nav__menu a[href="#contact"]:active::before,
+.about a[href="#contact"]:active::before,
+.home .hero-cta a:active::before,
+a.nav__button:active::before,
+a.about__button:active::before {
+  width: 300%;
+  height: 300%;
+}
+
+/* Keyboard focus */
+.nav__menu a[href="#contact"]:focus-visible,
+.about a[href="#contact"]:focus-visible,
+.home .hero-cta a:focus-visible {
+  outline: 3px solid var(--btn-press);
+  outline-offset: 3px;
+}
