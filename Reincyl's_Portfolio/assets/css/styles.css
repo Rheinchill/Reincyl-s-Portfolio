@@ -1321,3 +1321,113 @@ body.dark {
   outline: 3px solid var(--btn-orange);
   outline-offset: 3px;
 }
+
+/* =========================================================
+   FIX: itim lang kapag hindi naka-hover, walang orange na anino
+   ========================================================= */
+.nav__menu a[href="#contact"],
+.about a[href="#contact"],
+.home .hero-cta a,
+.home .hero-cta .btn-primary,
+.home .hero-cta .btn-secondary,
+a.nav__button,
+a.about__button {
+  box-shadow: none !important;
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  border: 2px solid var(--btn-bg) !important;
+  transform: none !important;
+}
+
+/* HOVER LANG ang may orange */
+.nav__menu a[href="#contact"]:hover,
+.about a[href="#contact"]:hover,
+.home .hero-cta a:hover,
+.home .hero-cta .btn-primary:hover,
+.home .hero-cta .btn-secondary:hover,
+a.nav__button:hover,
+a.about__button:hover {
+  background: var(--btn-orange) !important;
+  border-color: var(--btn-bg) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 0 var(--btn-orange-dark) !important;
+}
+
+/* PINDOT */
+.nav__menu a[href="#contact"]:active,
+.about a[href="#contact"]:active,
+.home .hero-cta a:active,
+a.nav__button:active,
+a.about__button:active {
+  background: var(--btn-orange) !important;
+  color: #ffffff !important;
+  transform: translateY(1px) scale(0.97) !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   DARK MODE FIX: puti ang text, puti ang buttons
+   ========================================================= */
+body.dark-theme,
+.dark-theme,
+html.dark-theme,
+[data-theme="dark"],
+body.dark,
+.dark {
+  --hero-text: #f5f5f5;
+  --hero-bg: #111111;
+  --btn-bg: #ffffff;
+  --btn-fg: #1a1a1a;
+}
+
+/* Headline at paragraph: puti sa dark mode */
+body.dark-theme .home .hero-intro .hero-headline,
+body.dark-theme .home .hero-intro .hero-sub,
+[data-theme="dark"] .home .hero-intro .hero-headline,
+[data-theme="dark"] .home .hero-intro .hero-sub,
+body.dark .home .hero-intro .hero-headline,
+body.dark .home .hero-intro .hero-sub {
+  color: #f5f5f5 !important;
+  opacity: 1;
+}
+
+/* Highlight na "actually enjoy": peach pa rin, itim ang text */
+body.dark-theme .home .hero-intro .highlight-text,
+[data-theme="dark"] .home .hero-intro .highlight-text,
+body.dark .home .hero-intro .highlight-text {
+  background: #f4b8a8;
+  color: #1a1a1a !important;
+}
+
+/* Buttons sa dark mode: puti ang background, itim ang text */
+body.dark-theme .home .hero-cta a,
+body.dark-theme .nav__menu a[href="#contact"],
+body.dark-theme .about a[href="#contact"],
+[data-theme="dark"] .home .hero-cta a,
+[data-theme="dark"] .nav__menu a[href="#contact"],
+[data-theme="dark"] .about a[href="#contact"],
+body.dark .home .hero-cta a,
+body.dark .nav__menu a[href="#contact"],
+body.dark .about a[href="#contact"] {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Hover sa dark mode: orange pa rin */
+body.dark-theme .home .hero-cta a:hover,
+body.dark-theme .nav__menu a[href="#contact"]:hover,
+body.dark-theme .about a[href="#contact"]:hover,
+[data-theme="dark"] .home .hero-cta a:hover,
+[data-theme="dark"] .nav__menu a[href="#contact"]:hover,
+[data-theme="dark"] .about a[href="#contact"]:hover,
+body.dark .home .hero-cta a:hover,
+body.dark .nav__menu a[href="#contact"]:hover,
+body.dark .about a[href="#contact"]:hover {
+  background: #ff4500 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 4px 0 #c93a00 !important;
+}
