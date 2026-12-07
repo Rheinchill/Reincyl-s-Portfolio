@@ -1007,6 +1007,14 @@ footer.footer .footer__copy {
   box-decoration-break: clone;
 }
 
+/* Para hindi mag-wrap ang pangalan sa desktop */
+@media screen and (min-width: 1024px) {
+  .home .home__name {
+    white-space: nowrap;
+  }
+}
+
+/* Mobile */
 @media screen and (max-width: 768px) {
   .home .home__container {
     row-gap: 1.5rem;
@@ -1025,38 +1033,143 @@ footer.footer .footer__copy {
     font-size: 0.95rem !important;
   }
 }
-.home .hero-cta .btn-secondary:hover {
-  background: #e8a898;
-  border-color: #e8a898;
+
+/* =========================================================
+   HERO FINAL: headline, paragraph, buttons, orange press
+   ========================================================= */
+:root {
+  --hero-text: #1a1a1a;
+  --hero-bg: #ffffff;
+  --hero-peach: #f4b8a8;
+  --hero-accent: #ff4500;
 }
 
-.home .hero-cta .btn-primary:hover,
-.home .hero-cta .btn-secondary:hover {
-  transform: translateY(-3px);
+/* Dark mode: palitan ang selector kung iba ang gamit mo */
+[data-theme="dark"],
+.dark {
+  --hero-text: #f5f5f5;
+  --hero-bg: #111111;
 }
 
-/* Para hindi mag-wrap ang pangalan sa desktop */
-@media screen and (min-width: 1024px) {
-  .home .home__name {
-    white-space: nowrap;
-  }
+/* ---------- Headline ---------- */
+.hero-headline {
+  color: var(--hero-text);
 }
 
-/* Mobile */
-@media screen and (max-width: 768px) {
-  .home .home__container {
-    row-gap: 1.5rem;
-  }
+.hero-headline .highlight-text {
+  background: var(--hero-peach);
+  color: #1a1a1a;
+  padding: 2px 10px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
-  .home .hero-intro {
-    max-width: 100%;
-  }
+/* ---------- Paragraph ---------- */
+.hero-sub {
+  color: var(--hero-text);
+  opacity: 0.9;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
 
-  .home .hero-intro .hero-headline {
-    font-size: 1.4rem !important;
-  }
+/* ---------- Wrapper ng buttons ---------- */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
 
-  .home .hero-intro .hero-sub {
-    font-size: 0.95rem !important;
+/* ---------- Base ng buttons ---------- */
+.hero-cta a {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--hero-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease,
+              box-shadow 0.15s ease,
+              background 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+/* Orange na bilog na lumalaki pag pinindot */
+.hero-cta a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  transform: translate(-50%, -50%);
+  transition: width 0.35s ease, height 0.35s ease;
+  z-index: -1;
+}
+
+.hero-cta a:active::before {
+  width: 300%;
+  height: 300%;
+}
+
+/* ---------- View My Work: solid black ---------- */
+.hero-cta .btn-primary {
+  background: var(--hero-text);
+  color: var(--hero-bg);
+  box-shadow: 4px 4px 0 var(--hero-accent);
+}
+
+.hero-cta .btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hero-accent);
+}
+
+/* ---------- Contact Me: outline ---------- */
+.hero-cta .btn-secondary {
+  background: transparent;
+  color: var(--hero-text);
+  box-shadow: 4px 4px 0 var(--hero-text);
+}
+
+.hero-cta .btn-secondary:hover {
+  background: var(--hero-peach);
+  color: #1a1a1a;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hero-text);
+}
+
+/* ---------- Pag pinindot: lumilitaw ang orange ---------- */
+.hero-cta .btn-primary:active,
+.hero-cta .btn-secondary:active {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: #ffffff;
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--hero-accent);
+}
+
+/* ---------- Keyboard focus ---------- */
+.hero-cta a:focus-visible {
+  outline: 3px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Mobile: pantay ang laki ng buttons ---------- */
+@media (max-width: 600px) {
+  .hero-cta a {
+    flex: 1;
+    padding: 14px 16px;
   }
 }
